@@ -16,7 +16,7 @@ const nodeSpecificRules = {
     "error",
     {
       // ignore identifiers and filenames (basename only)
-      ignore: ["utils", "db"],
+      ignore: ["utils", "db", "JSDoc"],
       replacements: {
         // allow
         acc: false,

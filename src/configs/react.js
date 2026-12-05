@@ -18,7 +18,7 @@ const reactSpecificRules = {
     "error",
     {
       // ignore identifiers and filenames (basename only)
-      ignore: ["utils", "props"],
+      ignore: ["utils", "props", "JSDoc"],
       replacements: {
         // allow
         acc: false,
