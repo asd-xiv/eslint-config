@@ -88,5 +88,12 @@
     "eslint": "^9",
     "prettier": "^3",
     "typescript": "^6"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.13.0",
+      "onFail": "warn"
+    }
   }
 }
