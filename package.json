@@ -79,7 +79,7 @@
   "devDependencies": {
     "@asd14/prettier-config": "^1.7.0",
     "@asd14/release-config": "^1.0.0",
-    "@asd14/ts-config": "^3.0.0",
+    "@asd14/ts-config": "^3.2.0",
     "@commitlint/cli": "^21.3.0",
     "@types/node": "^26.6.12",
     "semantic-release": "^26.0.2"
