@@ -94,5 +94,29 @@ export default /** @type {const} */ ({
         format: [],
       },
     ],
+
+    // Node 26 runs .ts files by stripping their types, and fails at load on
+    // syntax that also writes JavaScript. TypeScript's `erasableSyntaxOnly`
+    // catches the same syntax, but only where the tsconfig sets it
+    "no-restricted-syntax": [
+      "error",
+      {
+        selector: "TSEnumDeclaration",
+        message:
+          "Use an `as const` object, or a union of string literals, not an enum",
+      },
+      {
+        selector: "TSImportEqualsDeclaration",
+        message: "Use `import`, not `import x =`",
+      },
+      {
+        selector: "TSExportAssignment",
+        message: "Use `export`, not `export =`",
+      },
+    ],
+    "@typescript-eslint/parameter-properties": [
+      "error",
+      { prefer: "class-property" },
+    ],
   },
 })
