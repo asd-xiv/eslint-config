@@ -97,7 +97,9 @@ export default /** @type {const} */ ({
 
     // Node 26 runs .ts files by stripping their types, and fails at load on
     // syntax that also writes JavaScript. TypeScript's `erasableSyntaxOnly`
-    // catches the same syntax, but only where the tsconfig sets it
+    // catches the same syntax, but only where the tsconfig sets it. Node 26
+    // also fails on `accessor` and decorators, which `tsc` accepts and V8 does
+    // not run yet
     "no-restricted-syntax": [
       "error",
       {
@@ -112,6 +114,16 @@ export default /** @type {const} */ ({
       {
         selector: "TSExportAssignment",
         message: "Use `export`, not `export =`",
+      },
+      {
+        selector: "AccessorProperty",
+        message:
+          "Node 26 cannot run `accessor`, use a private field with a getter and a setter",
+      },
+      {
+        selector: "Decorator",
+        message:
+          "Node 26 cannot run a decorator, call the function on the class or the method",
       },
     ],
     "@typescript-eslint/parameter-properties": [
