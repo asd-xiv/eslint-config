@@ -17,7 +17,6 @@
 - [Exports](#exports)
 - [Usage](#usage)
   - [Ignore what git ignores](#ignore-what-git-ignores)
-  - [With NX](#with-nx)
 - [License](#license)
 
 <!-- vim-markdown-toc -->
@@ -33,12 +32,11 @@ npm install --save-dev @asd14/eslint-config eslint@^9 prettier@^3 typescript@^6
 
 ## Exports
 
-| Entrypoint                   | Description                                           |
-| ---------------------------- | ----------------------------------------------------- |
-| `@asd14/eslint-config/node`  | Node.js source files config                           |
-| `@asd14/eslint-config/react` | TypeScript + React source files combo config          |
-| `@asd14/eslint-config/ts`    | TypeScript + Node.js source files combo config        |
-| `@asd14/eslint-config/nx`    | NX module boundary configs (strict + relaxed for dev) |
+| Entrypoint                   | Description                                    |
+| ---------------------------- | ---------------------------------------------- |
+| `@asd14/eslint-config/node`  | Node.js source files config                    |
+| `@asd14/eslint-config/react` | TypeScript + React source files combo config   |
+| `@asd14/eslint-config/ts`    | TypeScript + Node.js source files combo config |
 
 The `node`, `react` and `ts` entrypoints also export `commonIgnores`,
 `getIgnorePatterns` and `devConfig`.
@@ -91,41 +89,6 @@ returns its patterns as ESLint globs.
 +  { ignores: [...GIT_IGNORE_PATTERNS, "template/"] },
    {
      ...tsConfig,
-```
-
-### With NX
-
-Compose the NX boundary configs into your source and dev entries.
-
-```js
-import { tsConfig, commonIgnores, devConfig } from "@asd14/eslint-config/ts"
-import { nxConfig, nxDevConfig } from "@asd14/eslint-config/nx"
-
-const SRC_FILES = ["src/**/*.ts"]
-const TEST_FILES = ["src/**/*.test.ts"]
-const DEV_FILES = ["eslint.config.js"]
-
-/** @type {import("eslint").Linter.Config[]} */
-export default [
-  { ignores: commonIgnores },
-  {
-    ...tsConfig,
-    files: [...SRC_FILES],
-    plugins: { ...tsConfig.plugins, ...nxConfig.plugins },
-    rules: { ...tsConfig.rules, ...nxConfig.rules }
-  },
-  {
-    ...tsConfig,
-    ...devConfig,
-    files: [...TEST_FILES, ...DEV_FILES],
-    plugins: { ...tsConfig.plugins, ...nxDevConfig.plugins },
-    rules: {
-      ...tsConfig.rules,
-      ...devConfig.rules,
-      ...nxDevConfig.rules
-    }
-  }
-]
 ```
 
 ## License

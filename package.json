@@ -16,13 +16,6 @@
     "dist",
     "src"
   ],
-  "nx": {
-    "projectType": "library",
-    "tags": [
-      "type:library",
-      "target:node"
-    ]
-  },
   "type": "module",
   "exports": {
     "./node": {
@@ -36,10 +29,6 @@
     "./ts": {
       "import": "./src/configs/ts.js",
       "types": "./dist/types/src/configs/ts.d.ts"
-    },
-    "./nx": {
-      "import": "./src/configs/nx.js",
-      "types": "./dist/types/src/configs/nx.d.ts"
     },
     "./package.json": "./package.json"
   },
@@ -58,7 +47,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@nx/eslint-plugin": "^24.1.1",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "eslint-config-prettier": "^10.2.0",
